@@ -1,23 +1,22 @@
 {
   "name": "My Dev Container",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
-  "containerUser": "vscode",
-  "remoteUser": "vscode",
-  
+  "containerUser": "root",
+  "remoteUser": "root",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": true,
-      "configureZshAsDefaultShell": true,
-      "username": "vscode"
+      "configureZshAsDefaultShell": true
     },
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/go:1": {
       "version": "latest"
     },
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+    "ghcr.io/connord/devcontainer-features/arduino-cli:1": {}
   },
-  
+  "runArgs": ["--privileged"],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -35,10 +34,11 @@
     }
   },
   
-  "postCreateCommand": "bash /workspaces/.devcontainer/scripts/post-create.sh",
+  "postCreateCommand": "bash /workspaces/my-devcontainer/.devcontainer/scripts/post-create.sh",
   
   "mounts": [
-    "source=devcontainer-home-data,target=/home/vscode,type=volume"
+    "source=devcontainer-home-data,target=/home/vscode,type=volume",
+    "source=/dev,target=/dev,type=bind"
   ],
   
   "workspaceFolder": "/workspaces",
